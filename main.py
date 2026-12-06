@@ -17,15 +17,17 @@ def main():
     pixie = Pixie()
 
     app = QApplication()
-    goey = Goeir()
+
+    #goey1 = Goey()
+    goey2 = Goeir()
 
     alan = Alan()
 
-    macey = Macey(goey, pixie, alan)
+    macey = Macey((goey2,), pixie, alan)
 
     macey.run()
     
-    goey.show()
+    goey2.show()
     app.exec()
 
 if __name__ == "__main__":

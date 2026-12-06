@@ -3,8 +3,8 @@ from Percy import Percy
 from TensorPercy import TensorPercy
 
 class Macey:
-    def __init__(self, goey, pixie, alan):
-        self.goey = goey
+    def __init__(self, goeis, pixie, alan):
+        self.goeis = goeis
         self.pixie = pixie
         self.alan = alan
 
@@ -17,7 +17,7 @@ class Macey:
         self.pixie.test(self.models, self.alan.display_results)
 
         self.refresh()
-        self._init_goey()
+        self._init_goeis()
 
     def _init_models(self) -> list:
         self.percy = Percy(3)  
@@ -30,8 +30,9 @@ class Macey:
             self.tensor_percy_sigmoid_adam, 
         ]
 
-    def _init_goey(self):
-        self.goey.start(self.refresh)
+    def _init_goeis(self):
+        for goey in self.goeis:
+            goey.start(self.refresh)
 
     def refresh(self):
         pick1, pick2 = self.pick_images()
@@ -58,7 +59,9 @@ class Macey:
         
             predictions[model.name] = (prediction1, prediction2)
 
-        self.goey.update_widgets(images, predictions, labels)
+
+        for goey in self.goeis:
+            goey.update_widgets(images, predictions, labels)
 
     def pick_images(self):
         return (random.randrange(len(self.pixie.assets)), random.randrange(len(self.pixie.assets)))

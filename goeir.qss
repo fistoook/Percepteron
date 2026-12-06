@@ -1,0 +1,51 @@
+QWidget#central {
+    background-color: #eff4f7;
+}
+
+QLabel {
+    color: #273240;
+    font-size: 14px;
+}
+
+QLabel[role="modelHeading"] {
+    background-color: #dfecef;
+    border-radius: 4px;
+    font-weight: 600;
+    padding: 8px;
+}
+
+QPushButton#refreshButton {
+    background-color: #126568;
+    color: #ffffff;
+    border: 1px solid #126568;
+    border-radius: 4px;
+    padding: 7px 14px;
+}
+
+QPushButton#refreshButton:hover {
+    background-color: #0d5458;
+}
+
+QPushButton#refreshButton:focus {
+    border-color: #8dcfcb;
+}
+
+QLabel[result="correct"],
+QLabel[result="incorrect"] {
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+}
+
+QLabel[result="correct"] {
+    background-color: #e4f5eb;
+    border-color: #b7dec8;
+    color: #146344;
+}
+
+QLabel[result="incorrect"] {
+    background-color: #fcebea;
+    border-color: #f0c7c5;
+    color: #a12e36;
+}
