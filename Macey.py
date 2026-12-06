@@ -1,4 +1,6 @@
 import random
+from Percy import Percy
+from TensorPercy import TensorPercy
 
 class Macey:
     def __init__(self, goey, pixie, alan):
@@ -7,12 +9,29 @@ class Macey:
         self.alan = alan
 
     def run(self):
-        self.pixie.run(self.alan)
+        self._init_models()
 
-        self.goey.set_refresh_callback(self.refresh)
+        self.alan.initialize_dictionaries(self.models)
+
+        self.pixie.fit(self.models, self.alan.update_terminal)
+        self.pixie.test(self.models, self.alan.display_results)
 
         self.refresh()
-        self.goey.run()
+        self._init_goey()
+
+    def _init_models(self) -> list:
+        self.percy = Percy(3)  
+        self.tensor_percy_sigmoid_sgd = TensorPercy(3, activation="sigmoid", optimizer_name="SGD")
+        self.tensor_percy_sigmoid_adam = TensorPercy(3, activation="sigmoid", optimizer_name="adam")
+
+        self.models = [
+            self.percy, 
+            self.tensor_percy_sigmoid_sgd,  
+            self.tensor_percy_sigmoid_adam, 
+        ]
+
+    def _init_goey(self):
+        self.goey.start(self.refresh)
 
     def refresh(self):
         pick1, pick2 = self.pick_images()
@@ -33,7 +52,7 @@ class Macey:
             self.pixie.inputs[pick2]
             )
 
-        for model in self.pixie.models:
+        for model in self.models:
             prediction1 = self.pixie.classifiers[model.predict_one(input1)]
             prediction2 = self.pixie.classifiers[model.predict_one(input2)]
         

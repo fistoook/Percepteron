@@ -31,7 +31,7 @@ class TensorPercy(tf.keras.Sequential):
     def get_name(self):
         return self.name
 
-    def train(self, inputs, labels, on_epoch_end=None):
+    def fit(self, inputs, labels, on_epoch_end=None):
         inputs = np.asarray(inputs, dtype=float)
         labels = np.asarray(labels, dtype=float)
 
@@ -42,7 +42,7 @@ class TensorPercy(tf.keras.Sequential):
             if on_epoch_end is not None:
                 on_epoch_end(self.name, weights.flatten(), bias[0])
 
-        self.fit(
+        super().fit(
             inputs,
             labels,
             epochs=self.epochs, 

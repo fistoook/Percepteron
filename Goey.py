@@ -9,13 +9,21 @@ class Goey(tk.Tk):
     '''
     def __init__(self):
         super().__init__()
+
         self._init_screen()
         self._init_widgets()
         self._structure_widgets()
 
         self.prediction_frames_dict = {}
 
-    def run(self):
+        self.name = "goey"
+
+    def get_name(self):
+        return self.name
+
+    def start(self, callback=None):
+        self.button.configure(command=callback)
+
         tk.mainloop()
 
     def _init_screen(self):
@@ -114,6 +122,3 @@ class Goey(tk.Tk):
                 color="black"
             )
         return ImageTk.PhotoImage(resized)
-
-    def set_refresh_callback(self, callback=None):
-        self.button.configure(command=callback)

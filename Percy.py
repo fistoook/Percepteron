@@ -21,7 +21,7 @@ class Percy:
         if prediction > 0: return 1
         return 0
 
-    def train(self, inputs, labels, on_epoch_end=None):
+    def fit(self, inputs, labels, on_epoch_end=None):
         inputs = np.asarray(inputs, dtype=float)
 
         for j in range(self.epohcs):

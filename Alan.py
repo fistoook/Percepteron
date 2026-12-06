@@ -3,11 +3,10 @@ RED = "\033[38;2;239;68;68m"
 RESET = "\033[0m"
 import shutil
 class Alan:
-    def __init__(self, models):
+    def __init__(self):
         self.init_model_values = {}
         self.updating_model_values = {}
 
-        self.initialize_dictionaries(models)
 
     def initialize_dictionaries(self, models):
         for model in models:
