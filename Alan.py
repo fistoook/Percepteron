@@ -44,6 +44,7 @@ class Alan:
 
     def _build_weights(self, model_name) -> str:
         weights = self.updating_model_values[model_name][0]
+
         init_weights = self.init_model_values[model_name][0]
 
         rows = []

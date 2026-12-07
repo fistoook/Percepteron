@@ -5,9 +5,11 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 
 class Banky:
-    def __init__(self):
+    def __init__(self, test_size: float = 0.2, random_state = 67):
         dataset_path = Path(__file__).parent / "datasets" / "banknote_data.csv"
         self.df = pd.read_csv(dataset_path)
+
+        self._prepare_data(test_size, random_state)
 
     def get_training_data(self) -> tuple[np.ndarray, np.ndarray]:
         return (self.X_train, self.y_train)
@@ -15,14 +17,14 @@ class Banky:
     def get_testing_data(self) -> tuple[np.ndarray, np.ndarray]:
         return (self.X_test, self.y_test)
 
-    def prepare_data(self):
+    def _prepare_data(self, test_size=0.2, random_state=67) -> None:
         self.X = self.df[["variance", "skewness", "curtosis", "entropy"]].to_numpy(dtype=float)
         self.y = self.df["class"].to_numpy(dtype=int)
 
         self.X_train, self.X_test, self.y_train, self.y_test = train_test_split(
             self.X, self.y,
-            test_size=0.2,
-            random_state=42,
+            test_size=test_size,
+            random_state=random_state,
             stratify=self.y,
         )
 
@@ -30,7 +32,7 @@ class Banky:
         self.X_train = self.scaler.fit_transform(self.X_train)
         self.X_test = self.scaler.transform(self.X_test)
 
-    def inspect_df(self):
+    def inspect_df(self) -> None:
         rows, columns = self.df.shape
         print(f"Banknotes — {rows:,} rows, {columns} columns\n")
 
